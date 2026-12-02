@@ -47,8 +47,9 @@ forensic posture:
   trace is replayable" without a replayed output and a
   documented equivalence bound (exact-bytes where decoding
   config permits, metric-equivalent otherwise). The bound is
-  written down next to the trace, not assumed.
-  <!-- needs-research: the exact equivalence-bound shape the OTel GenAI spec recommends; ch. 04 picks an engineering-grade bound but the spec itself is still evolving. -->
+  written down next to the trace, not assumed. The OTel GenAI
+  spec does not yet prescribe an equivalence-bound shape; ch.
+  04 picks an engineering-grade bound in its place.
 - **Version-pinned on every surface the model can see.** Model
   id with full version string, provider, decoding config,
   tokenizer version where available, tool-definition hashes,

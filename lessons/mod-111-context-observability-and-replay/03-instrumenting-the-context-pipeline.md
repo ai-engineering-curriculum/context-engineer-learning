@@ -119,11 +119,10 @@ snapshot, and the snapshot rotates. Capture three fields
 distinctly: the provider (`gen_ai.system`, e.g. `anthropic`), the
 requested model id (`gen_ai.request.model`), and the
 provider-returned dated response model id
-(`gen_ai.response.model`) — Anthropic, OpenAI, and Google all
-return a dated or snapshot-qualified id on the response.
-<!-- needs-research: verify `gen_ai.response.model` is the
-current OTel GenAI semconv attribute name for the resolved model
-id; the attribute name has moved historically. -->
+(`gen_ai.response.model`, defined in the OTel GenAI semconv
+as the name of the model that generated the response) —
+Anthropic, OpenAI, and Google all return a dated or
+snapshot-qualified id on the response.
 The dated snapshot is what replay must pin against; the alias
 drifts under you.
 
@@ -198,15 +197,16 @@ fields; together they cover the pipeline.
 
 ## A concrete Python example
 
-Two short modules. Pin OpenTelemetry SDK ≥ 1.30, OpenTelemetry
-GenAI semantic conventions ≥ 0.57b0, and the openinference
-instrumentors you plan to use (`openinference-semantic-
-conventions`, `openinference-instrumentation-anthropic` or
-whichever provider). Version-pin in `pyproject.toml`; do not
-float.
-<!-- needs-research: verify current stable versions of
-opentelemetry-semantic-conventions and openinference packages at
-publish time. -->
+Two short modules. Pin the OpenTelemetry SDK, the
+`opentelemetry-semantic-conventions` package (which carries
+`gen_ai_*` constants under its incubating namespace), and the
+openinference instrumentors you plan to use
+(`openinference-semantic-conventions`,
+`openinference-instrumentation-anthropic`, or whichever
+provider). Version-pin in `pyproject.toml`; do not float —
+both the GenAI semconv (still Development-status) and the
+openinference instrumentors ship breaking changes between
+minor releases.
 
 ### `context_engineer/trace/assembler.py`
 
@@ -356,10 +356,13 @@ def chat(client, *, model: str, envelope: str, decoding: dict, tools: list):
         return resp
 ```
 
-<!-- needs-research: verify the GEN_AI_* attribute constants are
-exported from `opentelemetry.semconv._incubating.attributes.
-gen_ai_attributes` at publish time; the namespace has moved
-between beta releases of the semantic-conventions package. -->
+The `GEN_AI_*` constants are exported from
+`opentelemetry.semconv._incubating.attributes.gen_ai_attributes`
+in current beta releases of `opentelemetry-semantic-conventions`
+(e.g. 0.65b0); the entire module is flagged incubating and every
+constant carries a deprecation notice pointing at the move to
+`semantic-conventions-genai` — recheck the import path when you
+upgrade.
 
 The wrapper owns fields 6 and 7 (model + provider + decoding
 config) and co-owns field 5 (cache accounting) with the

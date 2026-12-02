@@ -38,25 +38,21 @@ conventions are the slice covering LLM and agent workloads. The
 `gen_ai.*` attribute namespace is the stable spine; the
 operation types name the span kinds you will emit.
 
-<!-- needs-research: verify the current operation enum values in
-the OTel GenAI semconv at capture date — the registry is still
-stabilising and the enum has evolved between drafts. -->
-
 ### Primary span / operation types
 
 The convention groups LLM work into a small set of operations.
-The names a context engineer encounters most often:
+The names a context engineer encounters most often (the
+current spec lists over twenty well-known values, including
+`chat`, `text_completion`, `embeddings`, `execute_tool`,
+`invoke_agent`, `generate_content`, and `retrieval`; all are
+Development-status and subject to revision):
 
 | Operation | What it covers | Typical span name |
 |---|---|---|
 | `chat` | Chat-completion calls (messages in, message out). | `gen_ai.chat` or vendor-specific (e.g. `anthropic.messages.create`) |
 | `text_completion` | Legacy text-in / text-out completions. | `gen_ai.text_completion` |
 | `embeddings` | Vector embedding generation. | `gen_ai.embeddings` |
-| `tool_execution` | A tool / function invocation inside the model loop. | `gen_ai.execute_tool` |
-
-<!-- needs-research: confirm the exact `gen_ai.operation.name`
-values currently published by the OTel GenAI semconv — these are
-the enum values most prone to drift. -->
+| `execute_tool` | A tool / function invocation inside the model loop. | `gen_ai.execute_tool` |
 
 Agent-level and retrieval spans are not uniformly owned by the
 GenAI semconv — many backends emit `retriever.query` and
@@ -75,12 +71,7 @@ The attributes you will attach, grouped by family:
 | Response descriptors | `gen_ai.response.model`, `gen_ai.response.id`, `gen_ai.response.finish_reasons` | What came back and why generation stopped. |
 | Usage | `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens` | The numbers mod-106 accounting needs. |
 | System descriptor | `gen_ai.system` | The provider / vendor (`anthropic`, `openai`, etc.). |
-| Message payloads | `gen_ai.prompt.*`, `gen_ai.completion.*` (or events) | The actual messages — the envelope snapshot for replay. |
-
-<!-- needs-research: the message-payload shape is the single
-most volatile part of the semconv — it has moved between span
-attributes, span events, and log records across drafts. Verify
-against the current spec before pinning a specific key. -->
+| Message payloads | `gen_ai.input.messages`, `gen_ai.output.messages`, `gen_ai.system_instructions` | The actual messages — the envelope snapshot for replay. Current spec puts them on span attributes gated by an opt-in content-capture setting; earlier drafts emitted them as events, and the shape remains the most volatile part of the spec. |
 
 Two framings worth internalising:
 
@@ -128,19 +119,19 @@ by itself auto-instrument your SDK calls. That is where
 Openinference is a set of OTel-compatible instrumentation
 libraries maintained in Arize's GitHub organisation. Install the
 instrumentor for your SDK, configure an OTel exporter, and spans
-show up automatically.
+show up automatically. The supported-instrumentor matrix changes
+faster than the semconv, so treat the list below as
+representative — confirm against the current `Arize-ai/openinference`
+repo before pinning.
 
-<!-- needs-research: confirm the current list of officially
-supported openinference instrumentors and their coverage —
-the instrumentation matrix changes faster than the semconv. -->
-
-Commonly covered integrations:
+Commonly covered integrations (Python has the broadest coverage;
+TypeScript and Java trail):
 
 - OpenAI Python / TypeScript SDKs.
 - Anthropic Python SDK.
 - LangChain / LangGraph.
 - LlamaIndex.
-- DSPy, Haystack, Vercel AI SDK, and more.
+- DSPy, CrewAI, PydanticAI, Smolagents, Bedrock, and more.
 
 Two properties of openinference worth being explicit about:
 
@@ -150,16 +141,13 @@ Two properties of openinference worth being explicit about:
    generic Grafana Tempo — can ingest them. The library is not
    locked to Phoenix.
 2. **Convention-aligned, not convention-identical.** Openinference
-   predates parts of the OTel GenAI semconv and has its own
-   attribute vocabulary (`llm.*`, `input.value`, `output.value`,
-   etc.). The projects are converging. Expect both namespaces
-   in a trace today; pin a translator in your collector if your
+   predates parts of the OTel GenAI semconv and emits natively
+   under its own vocabulary (`llm.*`, `input.value`, `output.value`,
+   etc.); `gen_ai.*` support is handled by mapping, not re-emission
+   (Arize AX, for example, normalises incoming `gen_ai.*` keys into
+   the matching `llm.*` keys at ingest). Expect both namespaces in
+   a trace today; pin a translator in your collector if your
    dashboards need a single vocabulary.
-
-<!-- needs-research: verify the current state of openinference ↔
-OTel GenAI semconv alignment — specifically whether openinference
-emits `gen_ai.*` attributes natively or still primarily under
-`llm.*`. -->
 
 ASCII of the stack:
 
@@ -188,11 +176,9 @@ instrumentor handles the LLM call.
 
 Three mainstream backends, picked because they cover the
 realistic self-host / hosted / framework-native axes. All three
-ingest OTel-shaped traces.
-
-<!-- needs-research: feature deltas across these three move
-quarterly. Verify the comparison below against each backend's
-current docs before shipping. -->
+ingest OTel-shaped traces. Feature deltas between them move
+release-to-release; verify the comparison below against each
+backend's current docs before shipping.
 
 | Dimension | LangSmith | Langfuse | Arize Phoenix |
 |---|---|---|---|
@@ -328,11 +314,13 @@ session-level grouping. The convention:
 
 Backends disagree on the exact session attribute name; most
 accept `session.id` and treat it as a first-class filter in
-the trace list.
-
-<!-- needs-research: verify the stable attribute name for session
-id across the three backends — LangSmith uses `session_id`
-historically; Phoenix and Langfuse accept `session.id`. -->
+the trace list. The OTel GenAI semconv defines
+`gen_ai.conversation.id` for this role; Phoenix / OpenInference
+read `session.id`; Langfuse accepts both `session.id` and
+`langfuse.session.id`; LangSmith carries thread grouping on
+`session_id` / `thread_id` metadata. Pick one, propagate it,
+and map on ingest if the backend you choose uses a different
+key.
 
 ## What this chapter is *not* teaching
 

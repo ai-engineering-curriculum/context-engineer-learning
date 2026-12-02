@@ -308,11 +308,14 @@ gen_ai.response.model
 ```
 
 The provider resolved the alias to a newer snapshot between the
-two runs. The envelope did not change; the model did.
-
-<!-- needs-research: confirm current Anthropic alias-pinning semantics
-for `claude-sonnet-4-5` and whether `gen_ai.response.model` is
-emitted by the SDK or must be captured separately. -->
+two runs. The envelope did not change; the model did. (Anthropic
+documents `claude-sonnet-4-5` as an alias that points to the
+most recent dated snapshot of that minor version; the dated id,
+e.g. `claude-sonnet-4-5-20250929`, is the pin.
+`gen_ai.response.model` is defined in the OTel GenAI semconv as
+the name of the model that generated the response; whether a
+given SDK or instrumentor emits it is instrumentation-specific —
+capture it explicitly if the chosen instrumentor does not.)
 
 Minimal pair (step 5) in this case means pinning the dated
 snapshot on both sides: replay the bad trace against
@@ -342,14 +345,13 @@ available.
   the repo; it is the structural-diff half of step 3. A typical
   invocation emits the shape used in the examples above.
 - **Backend trace-comparison views.** Phoenix, LangSmith, and
-  Langfuse ship side-by-side trace comparison UIs that render two
-  traces as columns with aligned spans and highlighted attribute
-  differences. Use them for interactive investigation; use the
-  unified-diff floor for CI, for small teams, and when the backend
-  is down. <!-- needs-research: confirm exact feature names and UI
-  shape for current Phoenix / LangSmith / Langfuse releases; the
-  feature exists in all three but specifics drift release-to-
-  release. -->
+  Langfuse all ship some flavour of side-by-side trace or
+  experiment comparison that renders two runs with aligned spans
+  and highlighted attribute differences; exact feature names and
+  UI shape drift release-to-release, so verify against the
+  backend you have deployed. Use them for interactive
+  investigation; use the unified-diff floor for CI, for small
+  teams, and when the backend is down.
 
 A reasonable default stack: unified-diff as the always-available
 baseline, a slot-grouped JSON diff script in the repo, and

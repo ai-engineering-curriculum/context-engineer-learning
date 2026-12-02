@@ -90,11 +90,14 @@ Keys the context engineer commits to emit (chapter 02):
 - `context.slot.*` — slot-tagged attributes per slot (slot
   name, slot token count, slot source — retrieval / memory /
   tool / user).
-- `cache.*` — prompt-cache attributes (cache hit boolean,
-  cached-prefix token count, cache break reason when a miss
-  was expected). <!-- needs-research: confirm the exact
-  OTel GenAI attribute for cache hit vs. a provider-specific
-  equivalent -->
+- `cache.*` / `gen_ai.usage.cache_*` — prompt-cache
+  attributes. The OTel GenAI semconv defines
+  `gen_ai.usage.cache_read.input_tokens` (recorded only on a
+  cache hit) and `gen_ai.usage.cache_creation.input_tokens`
+  (cache write); use these where the instrumentor emits them,
+  and add provider-specific keys for cache-break reason and
+  cache-point boundary where the semconv does not yet have a
+  slot.
 - `retrieval.*` — per-retrieval-call attributes (query hash,
   top-k, retriever id, score of top result).
 - `context.envelope.snapshot_uri` — the pointer to the stored
@@ -292,9 +295,10 @@ reward formal evidence.
 - **Not an SRE playbook.** Incident response at the fleet
   level, pager hygiene, postmortem format — SRE adjacencies
   that neither context engineer nor eval peer owns in full.
-  <!-- needs-research: confirm whether the on-call rotation
-  for AI-pipeline incidents sits under ai-eval-engineer or an
-  SRE/MLOps function in the reference org model -->
+  Where the on-call rotation for AI-pipeline incidents
+  actually sits (eval peer vs. an SRE / MLOps function) varies
+  by organisation; the mod-111 contract only commits to the
+  per-call forensic surface.
 - **Not a political guide.** Both peers are at level 30, same
   tier as context engineer. The handoff is specialisation-
   shaped, not hierarchy-shaped.

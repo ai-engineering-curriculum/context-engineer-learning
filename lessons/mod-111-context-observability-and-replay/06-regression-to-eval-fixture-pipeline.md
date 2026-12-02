@@ -77,11 +77,11 @@ Three things the schema makes explicit:
   slot and item the fixture is guarding* without rerunning the
   diff.
 
-<!-- needs-research: confirm that the Ragas 0.2.x and Promptfoo
-0.76.x readers ignore extra top-level `metadata` keys rather than
-erroring; this has been true across recent minor versions but is
-worth a version-pinned check before the pattern is codified in
-house style. -->
+Confirm against the pinned versions in use that the Ragas and
+Promptfoo dataset readers ignore extra top-level keys like
+`metadata` rather than erroring on them before codifying this
+pattern as house style; behaviour has been stable across recent
+minor versions but neither reader guarantees it in its schema.
 
 ## The back-feed workflow (numbered)
 
@@ -242,10 +242,10 @@ the mod-109 anonymisation surface:
   the regex missed — get flagged for the reviewer, not
   silently landed.
 
-<!-- needs-research: the house-style list of PII regexes for
-free-text scrubbing has been framework-specific in every shop
-I've seen; treat the list above as illustrative and defer to the
-mod-109 anonymisation surface where one exists. -->
+Treat the examples above as illustrative; the house-style list
+of PII regexes for free-text scrubbing tends to be
+framework-specific, and the mod-109 anonymisation surface is
+the authoritative source where one exists.
 
 The **shape-preservation constraint** is what makes
 fixture-anonymisation different from logging anonymisation. The
@@ -353,13 +353,11 @@ envelope** too. If the scrubbed fixture doesn't fail under the
 known-bad envelope, the anonymisation has lost the regressing
 signal. Re-scrub with shape preservation; rerun both checks.
 
-<!-- needs-research: the known-bad envelope re-run is cheap
-when the bad envelope is still reachable in git history; if the
-regression was fixed by overwriting a config file with no
-history, the bad envelope may need to be reconstructed from the
-bad trace's envelope-snapshot URI. Mod-111 ch. 04's
-replayability bar makes this possible in principle; worth a
-pointer when ch. 04's final wording is settled. -->
+The known-bad envelope re-run is cheap when the bad envelope
+is still reachable in git history; if the regression was fixed
+by overwriting a config file with no history, the bad envelope
+can be reconstructed from the bad trace's envelope-snapshot URI
+(ch. 04's replayability bar is what makes this reliable).
 
 ## The ai-eval-engineer seam — fixture-set lifecycle hand-off (preview of ch. 07)
 

@@ -223,14 +223,14 @@ and have strong opinions about it:
 - **mod-106 cache boundaries (mod-106 ch. 02).** The envelope
   layout for cache hits has an ordering contract. A replay
   that reconstructs the envelope bytes in a different order
-  will miss cache and may receive different output even at
-  `temperature=0` <!-- needs-research: confirm whether current
-  Anthropic prompt-cache semantics affect generation
-  determinism or only latency / cost; verify against current
-  Anthropic prompt-caching documentation at capture date -->.
-  Mod-111 traces must record the cache-breakpoint positions
-  the call used, not just the final bytes. Chapter 04 covers
-  this.
+  will miss cache; Anthropic's documentation states that a
+  cache hit produces the same output as a cache miss, so the
+  determinism concern lives in the provider's serving layer,
+  not the cache itself. Mod-111 traces must still record the
+  cache-breakpoint positions the call used, not just the final
+  bytes — a cache miss materially changes latency and cost
+  accounting even when it does not change the output. Chapter
+  04 covers this.
 - **mod-110 agent trajectories (mod-110 ch. 03).** An agent
   call is N calls, not one. The mod-111 trace shape has to
   compose — a trajectory trace is a root span with N child
@@ -242,15 +242,12 @@ and have strong opinions about it:
 
 These three seams are why ch. 02 does not invent a payload
 schema from scratch. It conforms to the OpenTelemetry GenAI
-semantic conventions (the `gen_ai.*` attribute namespace)
-where they exist, and extends them with mod-108 tag names and
-mod-110 trajectory fields where they do not
-<!-- needs-research: OTel GenAI semantic conventions are
-stabilising; specific attribute names (gen_ai.request.model,
-gen_ai.response.id, gen_ai.usage.*, gen_ai.prompt,
-gen_ai.completion) and their stability status need to be
-verified against the current OpenTelemetry Semantic
-Conventions spec at capture date -->.
+semantic conventions (the `gen_ai.*` attribute namespace,
+whose attributes remain Development-status as of this
+writing and have been moved into the dedicated
+`semantic-conventions-genai` repo) where they exist, and
+extends them with mod-108 tag names and mod-110 trajectory
+fields where they do not.
 
 ## What this module is *not* teaching
 

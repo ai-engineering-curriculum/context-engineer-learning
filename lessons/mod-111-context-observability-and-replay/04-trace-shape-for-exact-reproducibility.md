@@ -105,9 +105,9 @@ and most commonly under-done layer.
 | Attribute | Why it matters |
 |---|---|
 | **Provider** | Determines the API contract, the tokenizer, the seed semantics. |
-| **Dated model snapshot id** | *Not* the alias. Aliases get silently rebound to newer snapshots; a trace that captures only `claude-sonnet-4` cannot be replayed six weeks later when the alias points at a newer weights build. Capture the dated form, e.g. `claude-sonnet-4-5-20250929`. <!-- needs-research: verify exact dated snapshot id format for current Anthropic / OpenAI / Google models at capture date --> |
+| **Dated model snapshot id** | *Not* the alias. Aliases get silently rebound to newer snapshots; a trace that captures only `claude-sonnet-4` cannot be replayed six weeks later when the alias points at a newer weights build. Capture the dated form — Anthropic uses `{family}-{major}-{minor}-{YYYYMMDD}` (e.g. `claude-sonnet-4-5-20250929`); OpenAI uses `{model}-{YYYY-MM-DD}` (e.g. `gpt-4o-2024-08-06`); Google's Gemini snapshots use suffixes like `-002` or dated builds per release notes. |
 | **Decoding config** | `temperature`, `top_p`, `top_k`, `max_tokens`, `stop_sequences`, `response_format`, plus any provider-specific knobs (thinking budget, verbosity). |
-| **Seed** | Where the provider supports it. If not supported, the trace is distribution-level replayable only — capture that limitation explicitly. <!-- needs-research: verify seed availability for Anthropic / Gemini at capture date; OpenAI exposes `seed` with best-effort determinism --> |
+| **Seed** | Where the provider supports it. OpenAI exposes `seed` with best-effort determinism (track `system_fingerprint` for drift); Gemini exposes `seed` with the same best-effort caveat; Anthropic's Claude API does not currently expose a seed parameter at all, so Claude traces are distribution-level replayable only — capture that limitation explicitly. |
 | **Stored output + stop reason** | Required to diff replay against the original. Stop reason distinguishes "model finished" from "we truncated" from "safety-stopped". |
 
 Why "claude-sonnet-4" is not enough: aliases are a provider
@@ -162,8 +162,11 @@ concrete span attributes a chapter-03-style instrumentation
 should emit. Field names follow the OpenTelemetry GenAI
 semantic conventions where they exist (`gen_ai.request.*`,
 `gen_ai.response.*`) and extend them where they do not
-(`context.envelope.*`, `context.retrieval.*`).
-<!-- needs-research: verify current otel gen_ai semconv status (experimental vs stable) and any renames at capture date -->
+(`context.envelope.*`, `context.retrieval.*`). The `gen_ai.*`
+attributes remain at Development stability — none are stable
+yet, and the GenAI conventions were moved into the
+`semantic-conventions-genai` repo in 2026 — so re-check the
+exact names when you pin a semconv version.
 
 ```yaml
 # Span attributes for a single model-invocation span.
@@ -247,9 +250,11 @@ capture strategy for each:
 
 ### 1. Seed-unsupported providers
 
-Some provider APIs do not expose a seed, or expose one with
-only best-effort semantics. <!-- needs-research: verify current seed-exposure status per provider at capture date --> In that case,
-replay is distribution-level, not exact.
+Some provider APIs do not expose a seed (Anthropic's Claude
+API, at the time of writing), and the ones that do — OpenAI,
+Gemini — document their seed as best-effort rather than a
+determinism contract. In that case, replay is
+distribution-level, not exact.
 
 **Capture:** set `context.trace.replay_contract` to
 `model=distribution`, record how many samples a distribution-
@@ -290,7 +295,9 @@ order) rather than exact ordering.
 
 Model aliases get rebound. A model marketed under a stable
 family name may receive a weights refresh without a public
-version bump. <!-- needs-research: verify provider policies on in-place weights updates vs versioned snapshots at capture date -->
+version bump — provider policies on in-place weights updates
+vs. versioned snapshots differ by provider and drift over
+time, so treat the alias as a routing hint, not a pin.
 
 **Capture:** always record the dated snapshot id returned on
 the *response* (`gen_ai.response.model`), not just the alias
