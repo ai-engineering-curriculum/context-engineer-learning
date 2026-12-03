@@ -22,25 +22,23 @@ third-party write-up.
 
 The stabilising span and attribute spec mod-111 instruments
 against. The GenAI conventions are an actively developing
-area of the OpenTelemetry semantic-conventions project;
-verify the current version and stability level on the live
-spec at capture date before shipping instrumentation.
-
-<!-- needs-research: confirm the current stability level of
-each GenAI attribute family (gen_ai.request.*, gen_ai.usage.*,
-gen_ai.prompt.*, gen_ai.completion.*, gen_ai.tool.*) on the
-live spec at the reader's capture date; the GenAI conventions
-are stabilising and attribute names / required-ness have
-moved between minor spec releases. -->
+area of the OpenTelemetry semantic-conventions project; as of
+the first standalone release (v0.1.0, November 2026) every
+GenAI attribute family is still marked **Development**
+stability. Verify the current version and stability level on
+the live spec at capture date before shipping instrumentation.
 
 - OpenTelemetry — *Semantic conventions for generative AI
   systems.* The canonical span names and attribute keys
-  mod-111's instrumentation layer emits.
-  <https://opentelemetry.io/docs/specs/semconv/gen-ai/>
-- OpenTelemetry — semantic-conventions repository, GenAI
-  model directory. The source of truth for the spec; open
-  pull requests here show attribute changes in flight.
-  <https://github.com/open-telemetry/semantic-conventions/tree/main/model/gen-ai>
+  mod-111's instrumentation layer emits. In mid-2026 the
+  GenAI content moved out of the main semantic-conventions
+  repo into its own repository; the live spec is now hosted
+  there.
+  <https://github.com/open-telemetry/semantic-conventions-genai>
+- OpenTelemetry — semantic-conventions-genai repository, model
+  directory. The source of truth for the spec; open pull
+  requests here show attribute changes in flight.
+  <https://github.com/open-telemetry/semantic-conventions-genai/tree/main/model>
 - OpenTelemetry — main documentation. Concept overview
   (traces, spans, attributes, context propagation, exporters)
   the GenAI conventions are a specialisation of.
@@ -86,10 +84,7 @@ hosted / local Phoenix split.
   OpenAPI schema.
   <https://github.com/langfuse/langfuse>
 - Langfuse — OpenTelemetry ingest.
-  <https://langfuse.com/docs> <!-- needs-research: confirm
-  the OTel-ingest sub-page URL at capture date; Langfuse has
-  reorganised its docs IA several times and the stable deep
-  link to the OTel-ingest guide tends to move. -->
+  <https://langfuse.com/integrations/native/opentelemetry>
 
 ## LangSmith (ch. 02)
 
@@ -116,32 +111,29 @@ provider does not expose the surface). Seed availability and
 determinism guarantees move between model versions; verify
 on the live reference at capture date.
 
-- OpenAI — reproducible outputs guide (seed parameter).
-  The reference for OpenAI's `seed` + `system_fingerprint`
-  replay posture.
-  <https://platform.openai.com/docs/guides/text-generation/reproducible-outputs>
-  <!-- needs-research: confirm this guide has not been moved
-  or merged into another page at the reader's capture date;
-  OpenAI's docs IA has reorganised the text-generation
-  section before. -->
+- OpenAI — advanced usage guide (seed parameter,
+  reproducible outputs). The reference for OpenAI's `seed` +
+  `system_fingerprint` replay posture. The reproducible-
+  outputs content moved out of its own page into the
+  Advanced usage guide; verify the anchor at capture date.
+  <https://developers.openai.com/api/docs/guides/advanced-usage>
 - Anthropic — Claude API reference. The parameter surface
   (model, temperature, top_p, top_k, tools, system, messages,
-  stop_sequences) ch. 04's trace shape captures.
-  <https://docs.anthropic.com/en/api>
-  <!-- needs-research: verify current seed availability for
-  the Anthropic Messages API — at the time of writing the
+  stop_sequences) ch. 04's trace shape captures. The
   Messages API does not expose a public `seed` parameter, so
   ch. 04's Anthropic replay posture is parameter-capture +
-  temperature-0 / top-p-0, not bit-exact reproduction;
-  re-check the live reference. -->
+  low-temperature, not bit-exact reproduction; re-check the
+  live reference at capture date.
+  <https://platform.claude.com/docs/en/api>
 - Google — Gemini API reference. The generation parameters
-  (model, temperature, top_p, top_k, candidateCount, safety
-  settings) ch. 04's trace shape captures for Gemini.
+  (model, temperature, top_p, top_k, candidateCount,
+  `seed`, safety settings) ch. 04's trace shape captures for
+  Gemini. The Gemini API accepts a `seed` field under
+  `generationConfig` but the determinism is best-effort —
+  some models (e.g. gemini-2.5-pro) have been reported to
+  drift even with seed + fixed temperature; verify the live
+  reference for your target model at capture date.
   <https://ai.google.dev/gemini-api/docs>
-  <!-- needs-research: verify current seed availability for
-  the Gemini API; the determinism guarantee has moved across
-  Gemini releases, and specific models may or may not accept
-  a `seed` field in `generationConfig`. -->
 - Anthropic — prompt caching docs. Cache-hit vs cache-miss
   affects both economics (mod-106) and the bytes a replay has
   to reconstruct; ch. 03 captures the cache-key inputs the
@@ -182,22 +174,20 @@ instrumentation is portable across backends.
   W&B platform; the ch. 02 alternative when the team already
   runs W&B for model training telemetry.
   <https://weave-docs.wandb.ai/>
-- Datadog — LLM Observability. The ch. 02 alternative when
-  the team already runs Datadog for infra and wants LLM
-  traces in the same pane.
+- Datadog — LLM Observability (now also marketed under
+  "Agent Observability"). The ch. 02 alternative when the
+  team already runs Datadog for infra and wants LLM traces
+  in the same pane.
   <https://docs.datadoghq.com/llm_observability/>
-  <!-- needs-research: confirm this is the current URL for
-  Datadog's LLM Observability product docs; Datadog has
-  renamed and reorganised the product page before and may
-  again. -->
 - Honeycomb — documentation home. Honeycomb's wide-event /
   trace model is a natural fit for the slot-tagged spans
-  mod-111 emits.
+  mod-111 emits; its Agent Observability / Agent Timeline
+  work is aligned with the OTel GenAI conventions.
+  Honeycomb's dedicated GenAI docs page is not stably URL-
+  addressable yet — start from the docs home and the
+  Agent Observability use-case page below.
   <https://docs.honeycomb.io/>
-  <!-- needs-research: find the current Honeycomb docs page
-  for generative-AI / LLM observability specifically;
-  Honeycomb has published guidance on using their platform
-  for LLM traces but the dedicated page URL is not stable. -->
+  <https://www.honeycomb.io/use-cases/agent-observability>
 
 ## Internal references
 
@@ -255,9 +245,7 @@ instrumentation is portable across backends.
   benchmark comparison statistics). The ch. 07 secondary
   handoff for when a regression surfaced by mod-111 needs
   significance testing before it is called a regression.
-  <!-- needs-research: confirm the exact track slug / URL for
-  `model-evaluation-engineer-learning` in the
-  ml-engineering-curriculum org space. -->
+  <https://github.com/ml-engineering-curriculum/model-evaluation-engineer-learning>
 - `rag-engineer-learning` — peer track at level 30; the
   retrieval pipeline whose output ch. 03's retrieval-span
   instrumentation captures (candidate set, filter trace,
@@ -281,8 +269,4 @@ instrumentation is portable across backends.
   lives there. The ch. 08 deferral and the mod-110
   reference for when mod-111's single-session replay needs
   to generalise to a fleet.
-  <!-- needs-research: confirm the exact track slug / URL
-  for `agentic-ai-engineer-learning`; the track's home org
-  has moved between curriculum repositories and the stable
-  public URL is not yet fixed — omit the link until
-  confirmed. -->
+  <https://github.com/ai-engineering-curriculum/agentic-ai-engineer-learning>

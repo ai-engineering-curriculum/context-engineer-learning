@@ -74,9 +74,19 @@ Restated here so the exercise is self-contained. Your
    URI yields bytes whose sha256 matches the trace attribute.
 3. **Model pin is a dated snapshot.** Not `claude-sonnet-4-5`
    (an alias) — the dated snapshot id the provider resolves it
-   to. <!-- needs-research: exact snapshot-id format per provider; name them in your pins -->
+   to. The exact format varies by provider (e.g. Anthropic's
+   dated snapshots are `claude-{name}-{major}-{minor}-YYYYMMDD`
+   on pre-4.6 generations; OpenAI returns `system_fingerprint`
+   alongside the resolved `model`); name the field you captured
+   in your pins.
 4. **Decoding config is complete.** Temperature, top_p,
-   max_tokens, stop sequences, and seed where supported. <!-- needs-research: which providers currently honour a seed parameter and whether it is best-effort or guaranteed -->
+   max_tokens, stop sequences, and seed where supported.
+   Seed availability varies by provider — OpenAI and Google
+   Gemini expose a `seed` parameter but document it as
+   best-effort (same seed + same params can still drift,
+   especially across model updates); Anthropic's Messages
+   API does not currently expose a public `seed`. Pin what
+   the provider accepts; name what it does not.
 5. **Retrieval is pinned.** Retriever version, embedder
    version, and the **index snapshot id** at call time — not
    "the current index".
@@ -112,7 +122,11 @@ Restated here so the exercise is self-contained. Your
    capture a new trace, come back.
 3. **Pin the model snapshot.** Extend exercise 01's `pins.yaml`
    with the **dated** model id the provider resolved the alias
-   to at call time. Not the alias. <!-- needs-research: how to read back the resolved snapshot id from each provider's response metadata -->
+   to at call time. Not the alias. Read the resolved id off the
+   response metadata (Anthropic returns `model` on the response
+   object as a dated snapshot id; OpenAI returns `model` plus
+   `system_fingerprint`); check your provider's response schema
+   at capture date.
 4. **Pin the retrieval stack.** Retriever version, embedder
    model + version, index snapshot id. If your index is
    mutable and you have no snapshot id, your pipeline fails
@@ -195,9 +209,15 @@ for your stack.
   acceptance channel for this exercise.
 - Your model provider's docs on:
   - how to read the **resolved dated snapshot id** from the
-    response metadata (not the request); <!-- needs-research: name the response field per provider -->
+    response metadata (not the request) — typically the
+    response's `model` field, plus any fingerprint-style
+    field the provider exposes (OpenAI's `system_fingerprint`
+    being the canonical example);
   - whether `seed` is accepted, and whether it is best-effort
-    or guaranteed. <!-- needs-research: current provider stance on seed determinism -->
+    or guaranteed. As of capture date no major provider
+    guarantees bit-exact determinism from `seed` alone;
+    OpenAI and Gemini document it as best-effort, and
+    Anthropic's Messages API does not expose a public `seed`.
 - Your retriever's docs on **index snapshot ids** —
   specifically whether the index is point-in-time addressable
   at all. If it is not, that is a finding, not a blocker.

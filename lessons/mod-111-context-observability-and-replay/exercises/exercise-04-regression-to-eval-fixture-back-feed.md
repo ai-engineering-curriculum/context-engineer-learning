@@ -220,14 +220,13 @@ actually reads.
 - Mod-108 ex. 01's dataset shape — the exact field names and the
   "`reference_contexts` is post-ladder" rule.
 - Mod-108 ch. 06 (CI gate) — know what the gate is actually
-  asserting on and how it surfaces per-row deltas. If you can't
-  read a per-row delta out of the gate output, the regression-
-  fails log will not be convincing.
-  <!-- needs-research: confirm the mod-108 ch. 06 gate exposes a
-  per-row score breakdown in its default output; if it only
-  emits aggregate pass/fail, this exercise needs the --verbose
-  flag or equivalent — check against the current gate
-  implementation. -->
+  asserting on and how it surfaces per-row deltas. The ch. 06
+  reference gate output includes per-row movers and a per-row
+  CSV alongside the aggregate delta table, so a reviewer can
+  trace a failure back to the fixture row that caused it; if
+  your local gate only emits an aggregate pass/fail, this
+  exercise needs the per-row artefact (`--verbose` flag, CSV
+  export, or equivalent).
 - Your project's PII / anonymisation policy. If mod-109 is not
   yet live in the pipeline, note that explicitly in
   `anonymisation-notes.md`.
@@ -305,10 +304,11 @@ actually reads.
   identifiable from the eval surface. Record the
   Phoenix / LangSmith dataset id in the metadata block (as an
   extra key — the mod-108 runner ignores unknown fields per
-  ch. 06).
-  <!-- needs-research: the attribution query in mod-108 ch. 05
-  may need to be re-pinned against the Phoenix 6.x / LangSmith
-  1.x schemas; worth a version check against your capture date. -->
+  ch. 06). The mod-108 ch. 05 attribution query is written
+  against the Phoenix / LangSmith schemas live at that
+  module's capture date; if your backend has moved to a newer
+  major version, re-pin the query against the current schema
+  before trusting the output.
 - **PR template.** Extract your `pr-description.md` structure
   into a PR template the team can reuse. This is the
   "incident-review drill" ch. 06 names as a ritual; a template

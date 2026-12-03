@@ -59,10 +59,11 @@ Do **not** change two things at once in the synthetic case. The
 whole exercise is the discipline of pinpointing a single field;
 injecting two regressions at once defeats the point.
 
-<!-- needs-research: whether teams actually keep a "regression
-library" of synthetic envelopes or whether the real-production
-pair is universally preferred. The curriculum assumes real-first,
-synthetic-fallback. -->
+The curriculum's bias is real-first, synthetic-fallback: a
+real-production pair stays causally grounded, while a synthetic
+pair is easier to produce on demand. Teams differ on whether to
+maintain a standing library of synthetic envelopes; treat that
+as a local choice, not a mandated artefact.
 
 ## What to produce
 
@@ -233,9 +234,9 @@ the report; the values are yours to produce.
   .*.item_id` and `.version` are the structural inputs.
 - mod-108 chapter 02 — the metric you will cite in step 7.
 - Your backend's trace-compare UI docs (Phoenix / LangSmith /
-  Langfuse), if you have one wired up. <!-- needs-research:
-  which backend the reader is most likely on; the curriculum does
-  not assume one. -->
+  Langfuse), if you have one wired up. The curriculum is
+  deliberately backend-neutral — read whichever backend you
+  chose in exercise 01.
 
 ## Acceptance criteria
 
@@ -293,14 +294,13 @@ the report; the values are yours to produce.
   diff/diff.sh`. Target shape: `./diff.sh <good-trace-id>
   <bad-trace-id>`.
 - **Backend trace-compare screenshot.** If your pipeline wires
-  traces into a backend with a side-by-side trace-compare UI
-  (Phoenix, LangSmith, Langfuse), open the two traces in that UI
-  and attach the screenshot alongside the text diff. Note which
-  of the two surfaces (text diff vs backend UI) you'd default to
-  for the next regression and why. <!-- needs-research: feature
-  names and exact UI shapes vary release-to-release across these
-  three tools; the curriculum does not commit to a specific
-  name. -->
+  traces into a backend with a side-by-side trace-compare
+  surface (Phoenix, LangSmith, Langfuse all ship some form of
+  it, under names that drift release-to-release), open the two
+  traces in that UI and attach the screenshot alongside the
+  text diff. Note which of the two surfaces (text diff vs
+  backend UI) you'd default to for the next regression and
+  why.
 - **Second regression, same workflow.** Stage a second regression
   (different slot, different shape — if the first was retrieval,
   make the second a tool-def or a memory drop) and run the full

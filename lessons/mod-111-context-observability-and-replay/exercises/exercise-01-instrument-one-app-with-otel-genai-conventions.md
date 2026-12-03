@@ -340,9 +340,10 @@ placeholders.
 - The OpenTelemetry GenAI semantic conventions page for your
   pinned version. Column names and attribute namespaces drift
   across pre-1.0 releases; cite the version in `pins.yaml`.
-  <!-- needs-research: link to the exact semconv release page
-  the student should cite — the URL structure under
-  opentelemetry.io has moved. -->
+  The GenAI content moved to its own repository in mid-2026
+  (first standalone release v0.1.0, November 2026); the live
+  spec is at
+  <https://github.com/open-telemetry/semantic-conventions-genai>.
 - Your chosen backend's ingestion docs (Phoenix / Langfuse /
   LangSmith / plain OTLP collector). Each has a slightly
   different story about which attributes show up in the UI
@@ -363,9 +364,9 @@ placeholders.
   `gen_ai.request.temperature`, `gen_ai.request.max_tokens`,
   `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`,
   `gen_ai.response.finish_reasons`. All six must be present.
-  <!-- needs-research: confirm `gen_ai.response.finish_reasons`
-  is a list-typed attribute under the current semconv release
-  rather than a scalar `finish_reason`. -->
+  (The current semconv registers `gen_ai.response.finish_reasons`
+  as a `string[]`, one entry per returned choice; emit a list
+  even for a single-choice response.)
 - **Slot-tag attributes present for every envelope item.** On
   the `context.envelope.assemble` span, for each item
   `N in [0..item_count)`: `context.item.N.slot`,
@@ -423,16 +424,18 @@ placeholders.
   mod-111 ch. 05's envelope-diffing exercise with slot-tagged,
   scored traces.
 - **Prompt-cache attributes.** If your pipeline uses prompt
-  caching (mod-106), add a `cache.*` attribute block on the
-  assembler and model-call spans: `cache.point.hash`,
-  `cache.point.position`, `cache.read.input_tokens`,
-  `cache.write.input_tokens`. Verify the hit rate matches what
-  the provider returns on the response. This is the mod-106 →
+  caching (mod-106), add a cache-accounting attribute block on
+  the assembler and model-call spans. The OTel GenAI semconv
+  carries token-side accounting as `gen_ai.usage.cache_read.
+  input_tokens` and `gen_ai.usage.cache_write.input_tokens`
+  (and modality-specific variants); cache-point identifiers
+  such as `cache.point.hash` / `cache.point.position` are
+  *not* in the semconv and so sit in a project-local attribute
+  namespace — pick a prefix (e.g. `context.cache.*`) and pin
+  it in `pins.yaml`. Verify the hit rate matches what the
+  provider returns on the response. This is the mod-106 →
   mod-111 continuity that makes "cache hit rate dropped"
   investigations one `group by` query.
-  <!-- needs-research: confirm whether `cache.*` is an existing
-  OTel semconv namespace or a custom attribute space the field
-  uses by convention. -->
 - **Collector-side verification.** Dump the raw OTLP payloads
   the exporter sends (via a logging exporter or a tee to a
   file). Confirm that the attribute names on the wire match
