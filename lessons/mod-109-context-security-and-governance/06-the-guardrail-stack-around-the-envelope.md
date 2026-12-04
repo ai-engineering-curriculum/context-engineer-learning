@@ -70,10 +70,11 @@ released by Meta. Each version:
 
 Successive versions have expanded coverage (multi-modal in
 later releases, multilingual coverage, more fine-grained
-categories). <!-- needs-research: name the current stable
-version at capture date (e.g. Llama Guard 3 as of 2024; a
-newer release may exist at your capture date — check the
-model card). -->
+categories). The current release at authoring time is
+[Llama Guard 4](https://huggingface.co/meta-llama/Llama-Guard-4-12B)
+(12B parameters, natively multimodal, aligned to the
+MLCommons hazards taxonomy); re-check the model-card page at
+your capture date.
 
 ### Where it lives in the envelope flow
 
@@ -149,10 +150,14 @@ def classify_model_draft(conversation: list, draft: str) -> tuple[bool, list[str
 Each classifier call is one inference. In production, the
 cost is non-trivial — exercise 04 names the budget check.
 
-<!-- needs-research: confirm the current recommended prompt
-template and output format in the Llama Guard model card at
-your capture date; the output shape has evolved across
-versions. -->
+In the current Llama Guard model-card integration the input
+is a list of role/content turns applied through the
+tokenizer's chat template, and the generated output is a text
+verdict (`safe` or `unsafe`) followed, when unsafe, by the
+violated category codes (`S1`…`S14` in the Llama Guard 3 /
+Llama Guard 4 MLCommons taxonomy). Confirm the exact template
+and category list against the model card for the version you
+deploy.
 
 ## NeMo Guardrails — the rule + flow policy layer
 
@@ -240,10 +245,14 @@ define flow redact output
   bot say $redacted
 ```
 
-<!-- needs-research: confirm the exact Colang syntax conventions
-(flow names, variable sigils, `execute` vs. action definitions)
-against the NeMo Guardrails docs at your capture date — the
-language has evolved across releases. -->
+The example above uses Colang 1.0 conventions (`define flow`,
+`$` variable sigil, `execute` for actions). Colang 2.0
+introduces a Python-like block-structured syntax with
+parallel/async flows; both the Colang 1.0 and Colang 2.x
+runtimes are deprecated as of NeMo Guardrails 0.25.0 with
+removal targeted no earlier than 0.27.0 — pin the NeMo
+Guardrails version and re-check the Colang guide at capture
+date.
 
 ## Guardrails AI — the structured-output validator Hub
 
@@ -326,12 +335,11 @@ validated = guard(
 # validated.validated_output is a RefundDecision instance.
 ```
 
-<!-- needs-research: verify the exact Guardrails AI import and
-Guard construction API at your capture date — the library has
-evolved and the two major approaches (RAIL spec vs. Pydantic
-binding) have different ergonomics; the Pydantic binding has
-been the recommended modern approach but confirm against the
-docs. -->
+The Pydantic binding via `Guard.from_pydantic(...)` is the
+current recommended construction path; the older RAIL-spec
+approach remains supported but is no longer the default
+documented surface. Pin the `guardrails-ai` version at
+capture time.
 
 ## Microsoft Presidio — PII recognise-and-redact
 

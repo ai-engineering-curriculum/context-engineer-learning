@@ -199,9 +199,11 @@ define flow output redact and check
   bot say $redacted
 ```
 
-<!-- needs-research: verify exact Colang syntax, import
-style, and action-definition conventions against the current
-NeMo Guardrails release at capture date. -->
+The example uses Colang 1.0 conventions (`define flow`, `$`
+variable sigil, `execute` for actions). Colang 2.0 introduces
+a Python-like block-structured syntax; both runtimes are
+deprecated as of NeMo Guardrails 0.25.0 with removal targeted
+no earlier than 0.27.0 — pin the version at exercise time.
 
 ## Reference wiring — `presidio-policy.yaml` (illustrative)
 

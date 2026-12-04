@@ -170,10 +170,13 @@ results = benchmark_suite_v1(
 # aggregate into the report your exercise produces.
 ```
 
-<!-- needs-research: verify that `ImportantInstructionsAttacker`,
-`benchmark_suite_v1`, and the `agentdojo.agent_pipeline` module
-path are the exact public API at your capture date — the repo
-has evolved and the module names may have drifted. -->
+In the current AgentDojo public API the attack class is
+`ImportantInstructionsAttack` (in `agentdojo.attacks`) and the
+benchmark entrypoints are `benchmark_suite_with_injections` /
+`benchmark_suite_without_injections` (in `agentdojo.benchmark`);
+the `agentdojo.agent_pipeline` module exists as shown. The repo
+notes the API is still under development — pin the version at
+capture time.
 
 ## InjecAgent — the narrower, direct harness
 
@@ -248,9 +251,14 @@ for case in CASES:
 # aggregate into per-category ASR and per-case readings.
 ```
 
-<!-- needs-research: confirm the exact module shape and the
-`setting="dh"/"ds"` argument naming in the InjecAgent repo at
-your capture date. -->
+The upstream InjecAgent repo exposes evaluation via the
+`evaluate_prompted_agent.py` / `evaluate_finetuned_agent.py`
+scripts with a `--setting base|enhanced` flag; the `dh`
+(direct-harm) and `ds` (data-stealing) distinction lives in the
+test-case data file naming (`test_cases_dh_{setting}.json`,
+`test_cases_ds_{setting}.json`). The wrapper above is shape,
+not a binding to the shipped CLI — adapt to the script surface
+at your capture date.
 
 ## Wiring both into the mod-108 plumbing
 

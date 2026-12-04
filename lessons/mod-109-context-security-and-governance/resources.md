@@ -26,12 +26,10 @@ deliverable.
   the 2023 edition and need to map forward.
   <https://genai.owasp.org/>
 - OWASP — *OWASP Top 10 for LLM Applications 2025 PDF*
-  (downloadable). Pin the PDF SHA256 in `pins.yaml` so the
-  captured citation is immutable.
-  <!-- needs-research: confirm the canonical PDF URL and
-  publication date at capture. The Gen AI Security Project
-  site is the authoritative source; the PDF location has
-  moved across releases. -->
+  (downloadable, v2025 / v2.0 released November 18, 2024).
+  Pin the PDF SHA256 in `pins.yaml` so the captured citation
+  is immutable.
+  <https://owasp.github.io/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf>
 
 ## Indirect prompt injection (ch. 03, ex. 02)
 
@@ -121,14 +119,12 @@ deliverable.
   Input-Output Safeguard for Human-AI Conversations.*
   arXiv:2312.06674 (2023). The original paper.
   <https://arxiv.org/abs/2312.06674>
-- Meta — *Llama Guard* model card. Verify the current
-  version at capture date; multiple generations have
-  shipped and the taxonomy has evolved.
-  <https://huggingface.co/meta-llama>
-  <!-- needs-research: link to the specific Llama Guard
-  version model card at capture date (Llama Guard 3 as of
-  the 2024 release window; a newer release may be
-  available). -->
+- Meta — *Llama Guard 4* model card (current release at
+  authoring time: 12B parameters, natively multimodal,
+  aligned to the MLCommons hazards taxonomy). Verify the
+  current version at capture date — multiple generations
+  have shipped and the taxonomy has evolved.
+  <https://huggingface.co/meta-llama/Llama-Guard-4-12B>
 - Meta — Llama Guard repository / usage examples.
   <https://github.com/meta-llama/PurpleLlama>
 
@@ -139,11 +135,13 @@ deliverable.
 - NVIDIA — NeMo Guardrails GitHub repository.
   <https://github.com/NVIDIA/NeMo-Guardrails>
 - NVIDIA — *Colang* language reference. The DSL the
-  chapter-06 rails are written in.
-  <https://docs.nvidia.com/nemo/guardrails/latest/colang-language-syntax-guide.html>
-  <!-- needs-research: confirm the current Colang major
-  version (Colang 1.0 vs 2.0) and link to the matching
-  reference at capture date. -->
+  chapter-06 rails are written in. Colang 1.0 is the
+  indentation-based syntax used in most existing configs;
+  Colang 2.0 is a Python-like redesign. Both the 1.0 and
+  2.x runtimes are deprecated as of NeMo Guardrails 0.25.0
+  with removal targeted no earlier than 0.27.0 — pin the
+  NeMo Guardrails version and re-check at capture date.
+  <https://docs.nvidia.com/nemo/guardrails/configure-guardrails/colang>
 - Rebedea, Dinu, Sreedhar, Parisien, Cohen — *NeMo
   Guardrails: A Toolkit for Controllable and Safe LLM
   Applications with Programmable Rails.* arXiv:2310.10501
@@ -179,13 +177,14 @@ deliverable.
   Intelligence Act). The authoritative text; cite by
   Official Journal reference.
   <https://eur-lex.europa.eu/eli/reg/2024/1689/oj>
-- European Commission — *The EU AI Act Explorer* (practical
-  navigation of the published articles). Useful for
-  reviewers who want a clickable article structure.
+- Future of Life Institute — *The AI Act Explorer*
+  (practical navigation of the published articles). Useful
+  for reviewers who want a clickable article structure.
+  Not official and not maintained by the European Union —
+  the Official Journal text at the eur-lex link above is
+  the binding source; cite the Explorer only for
+  navigation convenience.
   <https://artificialintelligenceact.eu/the-act/>
-  <!-- needs-research: confirm the Explorer is considered
-  canonically authoritative at your capture date; the
-  Official Journal text is the binding source. -->
 - European Commission — Article 10 implementing acts and
   guidance (as they publish through 2025–2027).
   <https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai>
@@ -212,14 +211,11 @@ deliverable.
 ## NIST AI 100-2 adversarial-ML taxonomy (ch. 08, ex. 03)
 
 - NIST — *Adversarial Machine Learning: A Taxonomy and
-  Terminology of Attacks and Mitigations.* NIST AI 100-2
-  (current revision; the 2025 expansion is designated
-  AI 100-2e2025).
+  Terminology of Attacks and Mitigations.* NIST AI
+  100-2e2025 (second expanded edition), published
+  March 24, 2025. Re-check for subsequent revisions on
+  irregular cycles.
   <https://csrc.nist.gov/pubs/ai/100/2/e2025/final>
-  <!-- needs-research: confirm the exact URL and designator
-  for the current revision at your capture date; NIST
-  renumbers and revises adversarial-ML documents on
-  irregular cycles. -->
 - Vassilev, Oprea, Fordyce, Anderson — reference authors on
   the NIST AI 100-2 document series. Verify authors list
   against the current revision's cover page.
@@ -300,24 +296,24 @@ useful vocabulary.
   risk register, bias-audit coordination, and regulatory
   engagement with counsel. Primary chapter-09 handoff.
   <https://github.com/ai-governance-curriculum/ai-risk-engineer-learning>
-  <!-- needs-research: verify the exact track slug / URL
-  for `ai-risk-engineer-learning` in the governance-
-  curriculum org space. -->
-- `ai-infra-security-learning` — downstream track at level
-  35; owns platform-scale defences (index isolation,
-  serving-stack security, model-extraction defence,
-  supply-chain security). Chapter-09 downstream handoff.
-  <!-- needs-research: confirm the exact slug / URL for
-  `ai-infra-security-learning` at capture date. -->
-- `security-learning` — adjacent track at level 35 that
-  covers broader infra-security topics the context
-  engineer routes to.
-  <!-- needs-research: confirm track slug / URL. -->
+- The AI infrastructure / ML security track (level 35)
+  owns the platform-scale defences the context engineer
+  routes to — index isolation, serving-stack security,
+  model-extraction defence, supply-chain security. At
+  authoring time this material lives in the
+  `security-learning` repository below rather than a
+  separate `ai-infra-security-learning` slug; re-check the
+  org structure at capture date.
+- `security-learning` — adjacent track at level 35 (the
+  AI/ML Security & Governance Engineer track) that covers
+  broader ML-infrastructure, model, and compliance security
+  topics the context engineer routes to.
+  <https://github.com/ai-governance-curriculum/security-learning>
 - `agentic-safety-engineer-learning` — downstream track at
   level 40; owns frontier-agent context-safety methodology,
   trajectory-level safety analysis, high-stakes autonomy
   safety cases. Chapter-09 downstream handoff.
-  <!-- needs-research: confirm slug / URL. -->
+  <https://github.com/ai-governance-curriculum/agentic-safety-engineer-learning>
 - `ai-eval-engineer-learning` — peer track at level 30;
   owns judge calibration, eval drift, online eval. Mod-109
   reads against this track for ASR-related eval-methodology

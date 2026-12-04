@@ -95,10 +95,15 @@ others:
 - Processing of special categories of personal data (with
   the Art. 10(5) safeguards).
 
-<!-- needs-research: confirm the exact Art. 10 paragraph
-numbering (1 through 6) against the final published text in the
-Official Journal. The structure above reflects the published
-2024 text but verify numbering against the OJ at capture date. -->
+The bullets above summarise the data-governance and
+management practices named in Art. 10(2) of Regulation (EU)
+2024/1689; Art. 10 runs through six numbered paragraphs
+covering, in order, the overall quality-criteria requirement
+(1), governance practices (2), representativeness and error
+criteria (3), characteristics of the operating context (4),
+processing of special categories of personal data (5), and
+non-training-based systems (6). Verify against the Official
+Journal text when citing.
 
 The article is about *data governance over the lifecycle* — not
 just at training, not just at inference, but across both. In a
@@ -152,11 +157,11 @@ expectations include:
   flaws) — the text explicitly names these in the current
   published version.
 
-<!-- needs-research: confirm exact paragraph numbering and the
-specific attack categories enumerated in Art. 15 against the
-OJ text at capture date; the published text names several
-specific attack types and this listing reflects the 2024
-version. -->
+The AI-specific attack types above (data poisoning, model
+poisoning, adversarial examples / model evasion,
+confidentiality attacks, model flaws) are the ones enumerated
+in Art. 15(5) of Regulation (EU) 2024/1689; verify the exact
+wording against the Official Journal when citing.
 
 ### Which chapter-02–07 artefacts anchor to it
 
@@ -198,10 +203,11 @@ suggested actions per sub-category; the Generative-AI Profile
 (**NIST AI 600-1**, 2024) extends the categories to
 generative-AI-specific risks.
 
-<!-- needs-research: verify the current sub-category numbering
-scheme; NIST sometimes renumbers in minor releases. The
-mapping below reflects the AI RMF 1.0 + AI 600-1 (July 2024)
-numbering. -->
+The `MEASURE X.Y` sub-category numbering reflects AI RMF 1.0
+(NIST AI 100-1, January 2023) plus the Generative-AI Profile
+(NIST AI 600-1, July 2024); the Playbook's 72 core
+sub-categories currently carry stable numbering, but re-check
+the mapping if NIST publishes a revision.
 
 ### Which sub-categories the context engineer reads against
 
@@ -265,10 +271,10 @@ revision expands on earlier versions with:
 - Named mitigations and a mapping of threat types to
   mitigation classes.
 
-<!-- needs-research: confirm the exact title, publication
-date, and NIST SP designation of the current revision at your
-capture date. The current revision in 2025 is denoted
-AI 100-2e2025 (second expanded edition). -->
+The current revision at authoring time is **NIST AI
+100-2e2025**, *Adversarial Machine Learning: A Taxonomy and
+Terminology of Attacks and Mitigations*, published March 24,
+2025 (<https://csrc.nist.gov/pubs/ai/100/2/e2025/final>).
 
 ### How the mod-109 threat model aligns
 
