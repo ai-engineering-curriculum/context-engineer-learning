@@ -121,10 +121,12 @@ Caveats:
   calibrated max; see "Budgeting the output side" below).
 - Calling the count endpoint itself is cheap but not free — do not
   invoke it in a hot inner loop; cache at the envelope level.
-- There is no publicly shipped local tokenizer equivalent to
-  tiktoken for Anthropic models; the counting endpoint is the
-  authoritative pre-call measurement. <!-- needs-research: confirm
-  current status of any local Anthropic tokenizer availability -->
+- The Anthropic Python SDK dropped its bundled offline tokenizer
+  at version 0.39.0, and there is no currently shipped local
+  tokenizer equivalent to tiktoken for Python — the server-side
+  `messages.count_tokens` endpoint is the authoritative pre-call
+  measurement. (A JS/TS package, `@anthropic-ai/tokenizer`, remains
+  available for Node environments.)
 
 ### Gemini `countTokens`
 
@@ -147,14 +149,13 @@ print(count.total_tokens)
 
 Caveats:
 
-- `countTokens` on a request that references a `cachedContents`
-  resource returns the *post-cache* count — the tokens the call
-  will bill at the cached-input rate are reported separately via
-  the cache resource's own metadata. Verify in the live docs
-  before wiring the budget sheet.
-  <!-- needs-research: confirm how Gemini's countTokens currently
-  reports cached-content token counts and whether a separate
-  cache-metadata call is required -->
+- When a request references a `cachedContents` resource, reconcile
+  the `countTokens` return value against the cache resource's own
+  token metadata (on the `cachedContents` object returned by
+  `caches.get`) and the post-call
+  `usage_metadata.cached_content_token_count` on the real response.
+  Verify the exact reporting shape in the live docs before wiring
+  the budget sheet.
 
 ### A single counting interface for the sheet
 

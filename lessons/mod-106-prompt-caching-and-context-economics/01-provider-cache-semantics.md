@@ -146,8 +146,10 @@ The field-by-field model to internalise:
   "Writes vs. reads" subsection below). Verify current pricing on
   the live docs; chapter 02's math needs the exact ratios.
 - **There is a minimum prefix size below which the request is not
-  cached.** The floor is model-dependent (verify in the live docs:
-  <!-- needs-research: current Anthropic cache minimum token counts per model family -->).
+  cached.** The floor is model-dependent — 1,024 tokens on current
+  Opus- and Sonnet-class models, 2,048 tokens on Haiku 3 / 3.5, and
+  higher on some smaller or more recent Haiku variants (verify in
+  the live docs).
   Below the floor, your `cache_control` is a no-op.
 
 ### Writes vs. reads — the Anthropic math
@@ -173,7 +175,12 @@ breakpoint only pays back if the next few calls on the same session
 hit it. Chapter 02's ordering rules exist to make that payback
 likely; chapter 03's budget sheet exists to see it in a table.
 
-<!-- needs-research: current Anthropic cache-write and cache-read multipliers (vs. base input) for both the 5-minute and 1-hour TTLs; cite the live pricing page in resources.md and bake the exact numbers into the chapter-03 budget-sheet example -->
+At the time of writing, Anthropic publishes cache writes at
+`1.25×` base input for the 5-minute TTL and `2×` base input for
+the 1-hour TTL, with cache reads at `0.1×` base input across both
+TTLs on the current Opus / Sonnet / Haiku families. Verify on the
+pricing page linked in `resources.md` before shipping a sheet; the
+chapter-03 budget-sheet example is stamped with those ratios.
 
 ### What enters the Anthropic cache
 
@@ -210,12 +217,11 @@ The field-by-field model:
   `prompt_tokens_details.cached_tokens` field (shape has evolved
   across API versions; verify). That number is the only way to
   confirm a cache hit.
-- **TTL.** OpenAI documents the cache as surviving minutes of
-  inactivity in normal operation, with longer survival possible
-  during off-peak periods. There is no explicit TTL knob; you do
-  not get to choose a longer or shorter window. <!-- needs-research:
-  current OpenAI documented TTL behaviour (eviction after inactivity,
-  off-peak extensions, any explicit per-request TTL controls) -->
+- **TTL.** OpenAI documents the cache as typically clearing after
+  5–10 minutes of inactivity and always evicting within one hour
+  of the cache's last use. The automatic-caching surface exposes
+  no explicit per-request TTL knob; you do not get to choose a
+  longer or shorter window.
 
 ```python
 from openai import OpenAI
@@ -246,9 +252,11 @@ discount for the cached portion. The discount is published on the
 pricing page and applies automatically. Verify the current discount
 multiplier against the live docs before authoring a budget sheet.
 
-<!-- needs-research: current OpenAI cache-read discount multiplier
-(vs. base input tokens) per model family; some model generations
-have shifted this number over time -->
+At the time of writing, OpenAI's automatic prompt caching applies
+a 50% discount on cached input tokens (`0.5×` base input) on the
+supported model families. The multiplier has shifted across model
+generations, so verify your target model's rate against the live
+pricing page before authoring a budget sheet.
 
 The upshot for chapter 02: with no write premium, the only risk of a
 "wasted" cache on OpenAI is operational — a reorder that breaks
@@ -305,12 +313,11 @@ The field-by-field model:
 - **TTL is explicit and tuneable.** You set `ttl` on create and can
   update it. The default is 1 hour; shorter values are allowed. The
   upper bound is published in the live docs; verify.
-- **Minimum content size.** There is a per-model minimum (currently
-  1024 tokens for some models, 4096 or 2048 for others; verify
+- **Minimum content size.** There is a per-model minimum (on the
+  order of 1,024 to 4,096 tokens depending on model and cache type;
+  the number has shifted across Gemini generations, so verify
   against the live docs). Below the minimum, the API rejects the
   create.
-  <!-- needs-research: current per-model minimum cached-content token
-  counts on Gemini (the number has varied across model generations) -->
 - **Storage cost.** Unlike Anthropic (where the write premium is
   per-cached-token, one-shot) and OpenAI (where there is no write
   premium at all), Gemini charges a *storage cost per cached token
@@ -335,10 +342,11 @@ Chapter 03's budget sheet must break Gemini out into those three
 lines explicitly; the Anthropic / OpenAI shape (write + read) is
 not sufficient to model Gemini cost.
 
-<!-- needs-research: current Gemini cache create cost, per-hour
-storage rate per million tokens, and cached-input discount rate per
-model family — bake exact numbers into chapter 03's budget-sheet
-example -->
+The exact multipliers on all three lines (create, per-hour
+storage, cached-input read) vary materially by Gemini model and
+service tier — the pricing page linked in `resources.md` is the
+source of truth. Verify current rates there before stamping a
+workload-specific budget sheet.
 
 ### What enters the Gemini cache
 
@@ -413,9 +421,10 @@ TTL) and `r = 0.10`, break-even sits near `1.1` — you need at least
 roughly two hits for the 1-hour TTL to be worth the write premium
 over base.
 
-<!-- needs-research: confirm Anthropic's current write multipliers
-for the 5-minute and 1-hour TTLs against the live pricing page
-before using these exact numbers in a shipped budget sheet -->
+These `w` values match Anthropic's currently published write
+multipliers — 1.25× for the 5-minute TTL and 2× for the 1-hour
+TTL — but the pricing page in `resources.md` remains the source
+of truth before you ship a workload-specific sheet.
 
 Chapter 03 turns this rule of thumb into a real budget sheet with
 real numbers from your workload. For now, carry it as the first
