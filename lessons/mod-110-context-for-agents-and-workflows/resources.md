@@ -50,10 +50,10 @@ at capture time.
   <https://arxiv.org/abs/2305.04091>
 - LangChain / LangGraph — *Plan-and-Execute agent template.*
   The framework-level implementation of the E₁+N·E₂ pattern.
-  <https://langchain-ai.github.io/langgraph/tutorials/plan-and-execute/plan-and-execute/>
-  <!-- needs-research: confirm the current canonical URL;
-  LangGraph tutorials have moved between docs sites and
-  examples repos. -->
+  LangGraph documentation has migrated from
+  `langchain-ai.github.io/langgraph` to
+  <https://docs.langchain.com/>; search that site for the
+  current Plan-and-Execute tutorial path.
 
 ## Reflexion and self-reflection (ch. 02, ch. 04)
 
@@ -104,12 +104,11 @@ at capture time.
 - LangChain — *LangGraph documentation.* Primary reference for
   the state-machine / sub-graph primitives chapter 05 uses.
   <https://langchain-ai.github.io/langgraph/>
-- LangChain — *LangGraph conceptual guide: multi-agent
-  systems.* The framework-level walk of the three primitives
-  chapter 05 names (sub-graphs, Send, Command).
-  <https://langchain-ai.github.io/langgraph/concepts/multi_agent/>
-  <!-- needs-research: verify the canonical URL at capture
-  date; LangGraph documentation reorganises periodically. -->
+- LangChain — *Multi-agent systems* conceptual guide. The
+  framework-level walk of the primitives chapter 05 names
+  (sub-graphs, Send, Command). The guide now lives under the
+  consolidated LangChain / LangGraph docs site.
+  <https://docs.langchain.com/oss/python/langchain/multi-agent>
 - LangChain — *LangGraph: Persistence and checkpointing.* The
   state-persistence surface referenced in chapter 05's
   continuity-across-sessions section.
@@ -147,12 +146,11 @@ at capture time.
 
 ## Cognition essay (ch. 06, ex. 04)
 
-- Cognition — *Don't Build Multi-Agents.* Walden Yan, 2025.
-  Cognition engineering blog. The primary source for the
-  chapter-06 walk.
-  <https://cognition.ai/blog/dont-build-multi-agents>
-  <!-- needs-research: confirm publication date at capture;
-  essay was published mid-2025 and may have been revised. -->
+- Cognition — *Don't Build Multi-Agents.* Walden Yan,
+  2025-06-12. Cognition engineering blog. The primary source
+  for the chapter-06 walk. (The `cognition.ai` host now
+  redirects to `cognition.com`.)
+  <https://cognition.com/blog/dont-build-multi-agents>
 - Cognition — company site; context for the essay's authorial
   vantage point (Devin, autonomous software engineer).
   <https://cognition.ai/>
@@ -160,12 +158,14 @@ at capture time.
 ## Manus essay (ch. 07, ex. 04)
 
 - Manus — *Context Engineering for AI Agents: Lessons from
-  Building Manus.* Yichao "Peak" Ji, 2025. Manus engineering
-  blog. The primary source for the chapter-07 walk.
+  Building Manus.* Yichao "Peak" Ji, 2025-07-18. Manus
+  engineering blog. The primary source for the chapter-07
+  walk; the published essay carries six numbered lessons
+  (Design Around the KV-Cache; Mask, Don't Remove; Use the
+  File System as Context; Manipulate Attention Through
+  Recitation; Keep the Wrong Stuff In; Don't Get Few-Shotted)
+  followed by a Conclusion.
   <https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus>
-  <!-- needs-research: confirm the exact section titles and
-  ordering at capture date; the chapter-07 walk relies on the
-  lesson structure in the essay at time of writing. -->
 - Manus — product site; context for the essay's authorial
   vantage point.
   <https://manus.im/>
@@ -180,14 +180,13 @@ this module's exercises; included for context.
   <https://microsoft.github.io/autogen/>
 - CrewAI — framework site.
   <https://www.crewai.com/>
-- OpenAI — *OpenAI Agents SDK.* Primary docs for the
-  OpenAI-hosted agent-building surface.
-  <https://platform.openai.com/docs/guides/agents>
-  <!-- needs-research: confirm current canonical URL; OpenAI
-  has shipped multiple generations of agent-building primitives
-  (Assistants API, Agents SDK, Swarm). The chapter-08 ownership
-  line applies independent of which generation your agentic-
-  ai-engineer picks. -->
+- OpenAI — *OpenAI Agents SDK* (Python). Primary docs for the
+  OpenAI-hosted agent-building surface. (OpenAI has shipped
+  multiple generations of agent-building primitives — Assistants
+  API, Agents SDK, Swarm — but the chapter-08 ownership line
+  applies independent of which generation your agentic-ai-
+  engineer picks.)
+  <https://openai.github.io/openai-agents-python/>
 - Anthropic — *Claude Agent SDK.* Primary docs for the
   Anthropic-hosted agent-building surface.
   <https://docs.claude.com/en/api/agent-sdk/overview>
@@ -259,11 +258,12 @@ evaluation against them.
 
 - `langgraph` — pip package. `pip install langgraph`.
   <https://pypi.org/project/langgraph/>
-- `letta` — pip package. `pip install letta`.
+- `letta` — pip package for the Letta CLI
+  (`pip install letta`); Python applications calling the Letta
+  API should use the `letta-client` package. The package was
+  renamed from `pymemgpt` / `memgpt` during the MemGPT → Letta
+  rebrand.
   <https://pypi.org/project/letta/>
-  <!-- needs-research: verify the current package name for
-  Letta at capture date; it was renamed from `pymemgpt` /
-  `memgpt` during the MemGPT → Letta rebrand in 2024. -->
 - `mcp` — reference SDKs (Python, TypeScript, others).
   <https://github.com/modelcontextprotocol>
 
@@ -314,14 +314,12 @@ evaluation against them.
   loop termination, multi-agent decomposition, framework
   selection, whole-agent evaluation. Primary chapter-08
   peer handoff.
-  <!-- needs-research: confirm the exact track slug / URL
-  for `agentic-ai-engineer-learning` in the ai-engineering
-  curriculum org space. -->
+  <https://github.com/ai-engineering-curriculum/agentic-ai-engineer-learning>
 - `agentic-safety-engineer-learning` — downstream track at
   level 40; owns frontier-agent context-safety methodology,
   trajectory-level safety analysis, high-stakes autonomy
   safety cases. Chapter-08 downstream handoff.
-  <!-- needs-research: confirm slug / URL. -->
+  <https://github.com/ai-governance-curriculum/agentic-safety-engineer-learning>
 - `ai-eval-engineer-learning` — peer track at level 30;
   owns judge calibration, agent-task eval methodology,
   eval drift. Mod-110's trajectory-level attribution hooks

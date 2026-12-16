@@ -33,13 +33,9 @@ The essay presents several independent lessons; the mapping
 below shows which mod-110 chapter each lesson deepens or
 constrains. The lesson *names* below are the concepts the essay
 introduces; if the essay's phrasing differs in a specific edition,
-treat the names below as the module's canonical labels.
-
-<!-- needs-research: confirm the exact section titles and
-ordering of the essay at capture date — the essay is a blog post
-and may have been revised since first publication. The lessons
-below reflect the version captured in 2025; a reader should spot
-check against the live essay. -->
+treat the names below as the module's canonical labels. As
+published on 2025-07-18 the essay walks six lessons in the order
+shown below, with a concluding section.
 
 | Lesson | Mod-110 chapter it deepens |
 |---|---|
