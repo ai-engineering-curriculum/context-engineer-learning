@@ -86,9 +86,10 @@ subset of JSON Schema. You can usually assume support for `type`,
 `properties`, `required`, `enum`, `anyOf`, arrays with `items`, numeric
 ranges, and `additionalProperties: false`. Features like
 `patternProperties`, arbitrary `$ref`, and some recursive schemas can be
-restricted. Check the current docs when authoring a non-trivial schema.
-
-<!-- needs-research: the exact subset of JSON Schema features supported by OpenAI Structured Outputs evolves; link to the "supported schemas" section of the live docs rather than restating here. -->
+restricted. For the authoritative list of supported keywords and the
+nesting/property caps, see the "Supported schemas" section of the OpenAI
+Structured Outputs guide:
+<https://developers.openai.com/api/docs/guides/structured-outputs>.
 
 ### Google Gemini response schemas
 
@@ -170,7 +171,12 @@ first-class treatment inside the model). Cons: the response shape is a
 tool-call, not a plain text message, and your downstream code has to know
 that. Document this in your assembler.
 
-<!-- needs-research: confirm against current Anthropic docs whether a direct response-schema surface has shipped; if so, add it here. The tool-as-schema pattern is the stable idiom documented across Anthropic examples. -->
+Anthropic now also documents a direct response-schema surface:
+request-level `output_config.format` with `type: "json_schema"`, which
+constrains decoding to a JSON Schema you supply. See
+<https://platform.claude.com/docs/en/build-with-claude/structured-outputs/format-api-responses>.
+The tool-as-schema pattern above remains an idiomatic alternative and is
+the path quoted in older Anthropic examples.
 
 ### Structured outputs with DSPy
 

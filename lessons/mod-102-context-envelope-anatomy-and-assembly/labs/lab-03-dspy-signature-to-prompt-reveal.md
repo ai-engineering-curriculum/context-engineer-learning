@@ -26,8 +26,8 @@ already have a mental picture of the payload DSPy will compile.
 
 - `04-dspy-signature-assembly.md` read end-to-end.
 - `pip install dspy` in your sandbox virtualenv. (The modern
-  package name is `dspy`; older environments used `dspy-ai`.)
-  <!-- needs-research: confirm pip package name against the DSPy release used in your sandbox at the time of the lab. -->
+  package name is `dspy` — see <https://pypi.org/project/dspy/>;
+  older environments used `dspy-ai`.)
 - One provider API key configured for DSPy's `dspy.LM(...)` client
   (Anthropic, OpenAI, or Google — pick whichever you have handy).
 - `labs/mod-102/` directory in your sandbox repo.
@@ -188,10 +188,11 @@ in Jinja + Pydantic:
 That list is the practical meaning of "DSPy writes slots 1, 2, 9,
 11; you still own retrieval, memory, metadata, compression."
 
-<!-- needs-research: the exact delimiter style produced by DSPy's
-chat adapter (currently '[[ ## field ## ]]') can change between
-DSPy releases. Verify against the compiled prompt your sandbox
-printed and update the annotation if the delimiters differ. -->
+The ChatAdapter's `[[ ## field ## ]]` delimiter is documented at
+<https://dspy.ai/current/api/adapters/ChatAdapter/>, but the exact
+spacing and header style can drift between DSPy releases. Verify
+against the compiled prompt your sandbox printed and update the
+annotation if the delimiters differ.
 
 ### 5. Write the Jinja equivalent
 

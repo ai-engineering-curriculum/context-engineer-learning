@@ -277,14 +277,14 @@ Each provider offers a different request-level grab-bag:
 
 - **Anthropic.** `metadata.user_id` (opaque per-end-user identifier used by
   abuse systems); `stop_sequences`; `service_tier`; streaming knobs.
-- **OpenAI.** `user` (opaque identifier); `metadata` (arbitrary key-value map,
-  up to a defined size); `store` (whether to retain the response
-  server-side).
+- **OpenAI.** `user` (opaque identifier); `metadata` (arbitrary key-value
+  map, documented at up to 16 pairs with 64-character keys and 512-character
+  values); `store` (whether to retain the response server-side).
 - **Google.** `safety_settings` (per-harm-category block thresholds);
   `candidate_count`; `response_logprobs`; `labels` (stringly key-value for
-  billing/attribution on Vertex).
-
-<!-- needs-research: metadata key-count / value-size limits for OpenAI and Vertex labels evolve. Pin exact caps against the official reference pages at the time of module publication. -->
+  billing/attribution on Vertex; documented at up to 64 labels per request
+  for Google models and up to 32 for partner models, with keys and values
+  each capped at 63 characters).
 
 None of these change behaviour by themselves the way a system prompt does, but
 every one is part of the on-the-wire envelope and every one has downstream
@@ -301,12 +301,14 @@ metadata as a slot (slot 10 in the twelve-slot table), not as plumbing.
 | Tool definition | top-level `tools` list | top-level `tools` list | top-level `tools` list | `config.tools` list |
 | Tool call (request) | assistant content block, `type: "tool_use"` | assistant message, `tool_calls` list | `function_call` output item | model-role `parts` with `function_call` |
 | Tool call (result) | user content block, `type: "tool_result"` | `role: "tool"` message | `function_call_output` input item | user-role `parts` with `function_response` |
-| Structured output schema | `tools` input_schema (via tool-use pattern) | `response_format: {"type": "json_schema", ...}` | `text.format`/`response_format` with JSON schema | `config.response_schema` + `response_mime_type` |
+| Structured output schema | `tools` input_schema (via tool-use pattern) or `output_config.format` with JSON schema | `response_format: {"type": "json_schema", ...}` | `text.format` with JSON schema | `config.response_schema` + `response_mime_type` |
 | Cache marker | per-block `cache_control` | `prompt_cache_key` + automatic prefix cache | automatic prefix cache (Responses) | `cached_content` ref |
 | Decoding params | request-level `temperature`, `top_p`, `max_tokens` | request-level same | request-level (`max_output_tokens`) | `config.temperature`, `config.top_p`, `config.max_output_tokens` |
 | End-user attribution | `metadata.user_id` | `user` | `user` | Vertex `labels` / request-level |
 
-<!-- needs-research: structured-output shape for OpenAI Responses — depending on SDK version, the field is `text.format` vs `response_format`. Verify against the live reference before freezing the chapter. -->
+See the OpenAI Responses migration reference, which documents `text.format`
+as the Responses-API equivalent of Chat Completions' `response_format`:
+<https://developers.openai.com/api/docs/guides/migrate-to-responses>.
 
 ## Pitfalls that cost you a day
 

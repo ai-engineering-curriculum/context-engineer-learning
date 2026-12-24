@@ -293,7 +293,9 @@ def assemble_gemini(ctx: EnvelopeContext) -> dict:
     }
 ```
 
-<!-- needs-research: Anthropic's `document` content-block type (with citations) and OpenAI's `developer` vs `system` role naming are the two surfaces most likely to move between the chapter's publication and a given learner's SDK version. Pin SDK versions in the paired lab. -->
+Pin the Anthropic and OpenAI SDK versions in the paired lab — content-block
+and system-role surface names drift between SDK releases, and the Jinja
+templates above are written against the versions quoted in exercise 03.
 
 Three things to notice:
 

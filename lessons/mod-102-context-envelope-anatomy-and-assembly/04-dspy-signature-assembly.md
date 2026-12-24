@@ -242,7 +242,10 @@ compiled = dspy.ChainOfThought(DraftSupportResponse)
 compiled.load("compiled/draft_response.json")
 ```
 
-<!-- needs-research: DSPy's optimiser roster (BootstrapFewShot, MIPROv2, BootstrapFinetune, etc.) and `teleprompt` vs `dspy.*` namespace evolve. Pin to the DSPy version used in exercise 03 and confirm current optimiser names at that time. -->
+Pin to the DSPy version used in exercise 03: the optimiser roster
+(`BootstrapFewShot`, `MIPROv2`, `BootstrapFinetune`, and the `teleprompt`
+namespace used above) shifts between DSPy releases. The docs at
+<https://dspy.ai/> are the source of truth for the current names.
 
 Mod-108 (evaluation) is where you build the metric and the dataset in
 earnest. For mod-102, the point is: **the thing you use DSPy for is

@@ -301,14 +301,16 @@ The "embedded block" pattern caches better.
 **Definition.** A machine-readable description of the response shape the
 caller will parse.
 
-- **Anthropic.** Two patterns. Pattern A: a tool whose `input_schema` is the
-  desired output shape, and `tool_choice` set to force that tool; the
+- **Anthropic.** Three patterns. Pattern A: a tool whose `input_schema` is
+  the desired output shape, and `tool_choice` set to force that tool; the
   model's response is a `tool_use` content block with structured `input`.
   Pattern B: free-text output constrained by instructions in the system
-  slot, validated after decode. Anthropic does not publish a provider-side
-  JSON-Schema-constrained decoding mode; the "tool-as-schema" pattern is the
-  idiomatic replacement.
-  <!-- needs-research: confirm current Anthropic structured-output surface against docs at publication time; the tool-as-schema pattern is the stable idiom, but Anthropic may ship a direct response-schema surface later. -->
+  slot, validated after decode. Pattern C (now documented as stable):
+  request-level `output_config.format` with `type: "json_schema"`, which
+  constrains decoding against the schema. See
+  <https://platform.claude.com/docs/en/build-with-claude/structured-outputs/format-api-responses>.
+  The tool-as-schema pattern remains an idiomatic alternative and is still
+  the only path in codebases that pre-date the dedicated surface.
 - **OpenAI Chat Completions.** `response_format` with
   `{"type": "json_schema", "json_schema": {"name": "...", "schema": {...},
   "strict": true}}`. Strict mode constrains decoding to match the schema.
