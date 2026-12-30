@@ -307,6 +307,5 @@ dimension.
   — the frontier long-context architecture research deferral
   target (YaRN, LongRoPE, ring attention, positional encoding
   changes).
-  <!-- needs-research: confirm the exact track slugs / URLs
-  in the ai-infra-curriculum / ml-engineering-curriculum org
-  spaces -->
+  <https://github.com/ml-engineering-curriculum/senior-ml-engineer-learning>
+  <https://github.com/ml-engineering-curriculum/principal-ml-engineer-learning>

@@ -119,10 +119,11 @@ Two empirical patterns show up repeatedly in the RULER leaderboard
 (verify current numbers against the live leaderboard — the
 rankings move as new models ship):
 
-<!-- needs-research: current RULER leaderboard numbers for the
-specific frontier models this track references (Claude Sonnet /
-Opus families, GPT models, Gemini families). Cite the HuggingFace
-RULER space or the paper's accompanying repo on the capture date. -->
+For current per-model RULER scores across Claude, GPT, and
+Gemini families, consult the authoritative source list in the
+NVIDIA/RULER repo: <https://github.com/NVIDIA/RULER>. Rankings
+move with each release, so the two patterns below are the stable
+reading of the leaderboard, not a specific-numbers claim.
 
 - **Effective length is usually a fraction of claimed length.** A
   model advertised at 1M tokens is routinely passing at 128k or
@@ -188,9 +189,14 @@ LongBench ships both the English and Chinese splits. If the
 workload is multilingual, run both; the degradation pattern is
 not always symmetric across languages.
 
-<!-- needs-research: current LongBench-v2 scope and tasks; the
-original LongBench and the v2 revision differ; cite the current
-repo and paper on the capture date. -->
+LongBench-v2 (Bai et al., arXiv:2412.15204, ACL 2025) is a
+successor benchmark with a different scope: 503 multiple-choice
+questions across six task categories (single-doc QA, multi-doc
+QA, long in-context learning, long-dialogue history, code-repo
+understanding, long structured data) at context lengths from 8k
+to 2M words. If the workload sits at the >100k end, probe v2;
+for the 6–20k production envelope the v1 axes above are still the
+right lens. Repo: <https://github.com/THUDM/LongBench>.
 
 ## The practical reading — what these three results mean for mod-107
 

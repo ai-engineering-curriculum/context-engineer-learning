@@ -81,10 +81,10 @@ the per-task-shape divergence is clearly visible. (For your
 own workload, replace with the numbers your exercise-01 sweep
 captures against the live model you ship against.)
 
-<!-- needs-research: real RULER leaderboard numbers for the
-specific model your workload targets; cite the HuggingFace
-RULER space or the paper's accompanying repo on the capture
-date. These fixture values are illustrative only. -->
+For real numbers on the model the workload actually targets,
+consult the NVIDIA/RULER repository
+(<https://github.com/NVIDIA/RULER>) — the fixture values below
+are illustrative only.
 
 | Context length `L` | single-NIAH (vanilla needle) | multi-value NIAH | Variable tracking (VT) |
 |---:|---:|---:|---:|

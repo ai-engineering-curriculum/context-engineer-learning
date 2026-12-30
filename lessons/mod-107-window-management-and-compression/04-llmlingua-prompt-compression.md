@@ -25,11 +25,14 @@ The two headline claims from those papers — verify current
 numbers on the live repo / paper versions before citing them in a
 shipped artefact:
 
-<!-- needs-research: current LLMLingua / LongLLMLingua headline
-compression ratios (up to ~20× on specific benchmarks) and the
-quality-retention numbers on those benchmarks; cite the current
-paper / repo README on the capture date. The specific numbers
-have been revised across the v1 / v2 releases. -->
+The original LLMLingua paper (Jiang et al., arXiv:2310.05736)
+reports up to 20× compression with roughly a 1.5-point drop on
+GSM8K; subsequent LongLLMLingua and LLMLingua-2 releases
+(arXiv:2310.06839, arXiv:2403.12968) report compression / quality
+trade-offs across in-context learning, summarisation,
+conversation, and multi-document QA. Consult the current paper
+README for the exact numbers on the benchmark that matches the
+workload.
 
 - Compression ratios up to roughly 20× on specific benchmarks
   with "small quality loss" on the downstream task.
@@ -111,10 +114,12 @@ from LLMLingua runs that is faster and does not require a
 reference LM at inference. It is the shape most production
 deployments use.
 
-<!-- needs-research: confirm the current LLMLingua package name
-and entry points on PyPI (`llmlingua` at time of writing) and
-whether LLMLingua-2 is a separate package or a config option; the
-API surface has shifted across releases. -->
+All three methods (LLMLingua, LongLLMLingua, LLMLingua-2) ship
+in the single `llmlingua` package on PyPI
+(<https://pypi.org/project/llmlingua/>); the central entry point
+is the `PromptCompressor` class, and LLMLingua-2 is selected via
+the `use_llmlingua2=True` constructor flag rather than a separate
+package.
 
 ## The API, in sketch
 

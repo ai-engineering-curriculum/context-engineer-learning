@@ -17,11 +17,13 @@ long inputs. The advertised number is not actionable on its own:
 - Gemini families — 1M+ on the current flagship models, 2M on
   specific releases.
 
-<!-- needs-research: confirm the current advertised maxima and
-model ids for each family — Anthropic Claude (Sonnet / Opus),
-OpenAI GPT (gpt-5 and successors), Google Gemini (2.5-pro and
-successors) — and cite the live model-card / docs on the capture
-date. These numbers move with every release. -->
+Treat these as rough minima, not exact ceilings — the live
+model-card / docs pages are the authoritative source and the
+numbers move with every release: Anthropic
+(<https://platform.claude.com/docs/en/about-claude/models/overview>),
+OpenAI (<https://platform.openai.com/docs/models>), Google
+(<https://ai.google.dev/gemini-api/docs/models>). Read the
+current model-card before pricing or sizing a workload.
 
 Chapter 01 has already narrowed the useful reading of those
 numbers from "how much can I put in" to "how much will the model
@@ -361,10 +363,11 @@ decision reads the workload's cost, latency, and quality
 pressures (mod-106 chapter 04), the task-shape probe from
 chapter 01, and any pre-existing stack lock-in.
 
-<!-- needs-research: reconfirm the current ranking across the
-three providers on multi-doc QA at 64k / 128k / 200k on LongBench
-or RULER; the leaderboards move and the recommended fit above
-could flip. -->
+Reconfirm the current ranking against a live leaderboard —
+RULER (<https://github.com/NVIDIA/RULER>) and LongBench
+(<https://github.com/THUDM/LongBench>) are the two primary
+sources — before relying on the matrix for a specific workload;
+positions at 64k / 128k / 200k shift with every release.
 
 ## What this chapter is *not* teaching
 

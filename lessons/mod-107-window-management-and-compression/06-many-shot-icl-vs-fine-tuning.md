@@ -16,11 +16,12 @@ few-shot (3–5) into the hundreds and thousands**, well past the
 On some benchmarks many-shot ICL matches or approaches a
 task-specific fine-tune.
 
-<!-- needs-research: confirm the current Agarwal et al. many-shot
-headline results — ~100 examples outperforming 5-shot on which
-specific tasks, and which cases approach fine-tuning performance
-— from the live paper and any follow-up work. The specific task
-breakdown has been clarified in follow-ups. -->
+The paper (arXiv:2404.11018, NeurIPS 2024) reports that
+many-shot ICL delivers significant gains across a wide range of
+generative and discriminative tasks relative to few-shot, is
+effective at overriding pretraining biases, and performs
+"comparably to fine-tuning" on some tasks; the per-task breakdown
+in the paper is the source of truth for exact numbers.
 
 That result shifts a decision the context-engineer and the
 fine-tuning-engineer (peer, level 30) have historically carried
